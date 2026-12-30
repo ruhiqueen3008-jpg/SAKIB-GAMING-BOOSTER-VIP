@@ -1,0 +1,88 @@
+<svg width="1200" height="470" viewBox="0 0 1200 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1200" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0E14"/>
+      <stop offset="100%" stop-color="#111624"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00E5FF"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="470" rx="18" fill="url(#abg)" stroke="#1E293B" stroke-width="2"/>
+  <text x="40" y="42" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="800">TWO-PROCESS SHIZUKU UID 2000 ZERO-FREEZE ARCHITECTURE</text>
+  <text x="40" y="65" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="13">Strict process isolation: Unprivileged Compose/Canvas UI vs. Shell-Privileged Native evdev + Unified InputManagerGlobal Compositor</text>
+
+  <!-- Process 1: App Process -->
+  <rect x="40" y="90" width="360" height="340" rx="14" fill="#121826" stroke="#00E5FF" stroke-opacity="0.65" stroke-width="1.8"/>
+  <text x="62" y="120" fill="#00E5FF" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="800">APP PROCESS (Unprivileged UID)</text>
+
+  <rect x="62" y="140" width="316" height="58" rx="10" fill="#0B111E" stroke="#334155"/>
+  <text x="78" y="164" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700">Compose Landscape Launcher &amp; Settings</text>
+  <text x="78" y="184" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="11.5">3-Step Shizuku Assistant • Profile DataStore • OEM Guide</text>
+
+  <rect x="62" y="212" width="316" height="68" rx="10" fill="#0B111E" stroke="#334155"/>
+  <text x="78" y="236" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700">OverlayService + RadialDrawerView</text>
+  <text x="78" y="255" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="11.5">Zero-alloc Canvas • Magnetic Guides • DisplayListener</text>
+  <text x="78" y="271" fill="#38BDF8" font-family="Segoe UI, Inter, sans-serif" font-size="11">SensorManager Gyro Tracker + Screen-Off Auto-Ungrab</text>
+
+  <rect x="62" y="294" width="316" height="62" rx="10" fill="#0B111E" stroke="#334155"/>
+  <text x="78" y="318" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700">MacroEngine + AntiSpamPanicGuard</text>
+  <text x="78" y="338" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="11.5">Slots 10..19 Allocator • Sliding Lockout • 360° Unlock</text>
+
+  <rect x="62" y="370" width="316" height="44" rx="10" fill="#0B111E" stroke="#00E5FF" stroke-opacity="0.45"/>
+  <text x="220" y="397" text-anchor="middle" fill="#00E5FF" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="700">ShizukuBridge (AIDL + SocketPair Client)</text>
+
+  <!-- IPC Arrows -->
+  <line x1="400" y1="215" x2="495" y2="215" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arrowIndigo)" marker-start="url(#arrowIndigo)"/>
+  <text x="448" y="200" text-anchor="middle" fill="#C4B5FD" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="700">Binder AIDL</text>
+  <text x="448" y="234" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="10">Control Plane</text>
+
+  <line x1="400" y1="330" x2="495" y2="330" stroke="#00E5FF" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <text x="448" y="315" text-anchor="middle" fill="#00E5FF" font-family="Segoe UI, Inter, sans-serif" font-size="11" font-weight="700">SocketPair</text>
+  <text x="448" y="349" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="10">24B Binary Frames</text>
+
+  <!-- Process 2: Shizuku UserService -->
+  <rect x="500" y="90" width="380" height="340" rx="14" fill="#151326" stroke="#7C4DFF" stroke-opacity="0.75" stroke-width="1.8"/>
+  <text x="522" y="120" fill="#C4B5FD" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="800">SHIZUKU USERSERVICE (UID 2000 Shell)</text>
+
+  <rect x="522" y="140" width="336" height="84" rx="10" fill="#0E0D1D" stroke="#4C1D95"/>
+  <text x="538" y="164" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700">libnative_input.so (C++17 • 16 KB ELF)</text>
+  <text x="538" y="184" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="11.5">• Volume EVIOCGRAB + minimal /dev/uinput mirror</text>
+  <text x="538" y="201" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="11.5">• Physical Touch evdev Reader (slots 0..9, zero uinput)</text>
+  <text x="538" y="217" fill="#38BDF8" font-family="Segoe UI, Inter, sans-serif" font-size="11">• clock_nanosleep(CLOCK_MONOTONIC) + 2.5s Chord</text>
+
+  <rect x="522" y="238" width="336" height="92" rx="10" fill="#0E0D1D" stroke="#00E5FF" stroke-opacity="0.55"/>
+  <text x="538" y="262" fill="#00E5FF" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700">Unified 20-Pointer MotionEvent Compositor</text>
+  <text x="538" y="282" fill="#E2E8F0" font-family="Segoe UI, Inter, sans-serif" font-size="11.5">Physical Thumbs (0..9) + Synthetic Taps (10..19)</text>
+  <text x="538" y="299" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="11.5">Direct Button Anti-Spam Filter (Zero Hitbox Block)</text>
+  <text x="538" y="317" fill="#34D399" font-family="Segoe UI, Inter, sans-serif" font-size="11">Single deviceId = 0 → ZERO Android 14–16 ACTION_CANCEL!</text>
+
+  <rect x="522" y="344" width="336" height="70" rx="10" fill="#0E0D1D" stroke="#334155"/>
+  <text x="538" y="368" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="700">HiddenApiBypass + InputManagerGlobal</text>
+  <text x="538" y="388" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="11.5">setDisplayId(0) + injectInputEvent(ASYNC)</text>
+  <text x="538" y="404" fill="#FBBF24" font-family="Segoe UI, Inter, sans-serif" font-size="11">3-Failure Auto-Ungrab Failsafe + IBinder.linkToDeath</text>
+
+  <!-- Right Column: Android InputFlinger & Game -->
+  <line x1="880" y1="378" x2="942" y2="378" stroke="#00E5FF" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+
+  <rect x="948" y="90" width="212" height="340" rx="14" fill="#101827" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.8"/>
+  <text x="968" y="120" fill="#34D399" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="800">ANDROID SYSTEM</text>
+
+  <rect x="968" y="144" width="172" height="72" rx="10" fill="#09111E" stroke="#334155"/>
+  <text x="1054" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700">/dev/input/event*</text>
+  <text x="1054" y="192" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="11">Volume + Touchscreen</text>
+
+  <rect x="968" y="236" width="172" height="76" rx="10" fill="#09111E" stroke="#334155"/>
+  <text x="1054" y="264" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700">InputDispatcher</text>
+  <text x="1054" y="284" text-anchor="middle" fill="#34D399" font-family="Segoe UI, Inter, sans-serif" font-size="11">Single deviceId Stream</text>
+  <text x="1054" y="300" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Inter, sans-serif" font-size="10.5">No Cancel / No HUD</text>
+
+  <rect x="968" y="332" width="172" height="80" rx="10" fill="#09111E" stroke="#00E5FF" stroke-opacity="0.5"/>
+  <text x="1054" y="362" text-anchor="middle" fill="#00E5FF" font-family="Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="800">Target Game</text>
+  <text x="1054" y="382" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Inter, sans-serif" font-size="11">Smooth Sniper Aim</text>
+  <text x="1054" y="398" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Inter, sans-serif" font-size="11">+ Zero-Waste Gloo</text>
+</svg>

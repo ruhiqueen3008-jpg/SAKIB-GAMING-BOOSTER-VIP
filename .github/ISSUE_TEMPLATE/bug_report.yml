@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a crash, input issue, or OEM compatibility bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device Model & Android Version
+      placeholder: "e.g., Vivo V2357 • Android 16 (API 36)"
+    validations:
+      required: true
+  - type: dropdown
+    id: shizuku_mode
+    attributes:
+      label: Shizuku Activation Mode
+      options:
+        - Wireless Debugging (UID 2000)
+        - ADB over USB (UID 2000)
+        - Root (UID 0)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: "1. Open overlay...
+2. Press Volume Up..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
